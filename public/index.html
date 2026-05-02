@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Script Writer</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✨</div>
+        <h2>ScriptGen</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" id="nav-dashboard">Dashboard</a>
+        <a href="#" class="nav-item" id="nav-active-jobs">Active Jobs</a>
+        <a href="#" class="nav-item">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header>
+        <h1>Channel Command Center</h1>
+        <p class="subtitle">Manage your channels, SOPs, and scripts in one place</p>
+      </header>
+
+      <div id="view-dashboard" class="view-section">
+        <div class="actions-header">
+          <button id="add-channel-btn" class="btn-ghost">+ Add New Channel</button>
+        </div>
+
+        <div id="channel-grid" class="channel-grid">
+          <!-- Dynamic channels will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Channel Dashboard Modal -->
+      <div id="dashboard-overlay" class="overlay hidden">
+        <div class="card dashboard-card">
+          <div class="composer-header">
+            <div class="dashboard-title-area">
+              <span id="dash-icon" class="channel-icon">🎬</span>
+              <h2 id="dash-channel-name">Channel Dashboard</h2>
+            </div>
+            <button id="close-dashboard" class="close-btn">✕</button>
+          </div>
+          
+          <div class="dashboard-tabs">
+            <button class="dash-tab active" data-dash-tab="dash-sop">SOPs</button>
+            <button class="dash-tab" data-dash-tab="dash-topics">Topics</button>
+            <button class="dash-tab" data-dash-tab="dash-files">Files</button>
+            <button class="dash-tab" data-dash-tab="dash-settings">Settings</button>
+          </div>
+
+          <div class="dash-content-area">
+            <!-- SOP Section -->
+            <div id="dash-sop" class="dash-tab-content active">
+              <div class="section-header">
+                <h3>Channel SOPs</h3>
+                <button id="add-sop-btn" class="btn-ghost btn-sm">+ Upload SOP</button>
+                <input type="file" id="sop-input-hidden" class="hidden">
+              </div>
+              <div id="sop-list" class="item-list"></div>
+              <textarea id="sop-editor" class="hidden" placeholder="Paste SOP content..."></textarea>
+            </div>
+
+            <!-- Topics Section -->
+            <div id="dash-topics" class="dash-tab-content">
+              <div class="section-header">
+                <h3>Content Topics</h3>
+                <div class="input-group">
+                  <input type="text" id="new-topic-input" placeholder="Add new topic...">
+                  <button id="add-topic-btn" class="btn-primary btn-sm">Add</button>
+                </div>
+              </div>
+              <div id="topics-list" class="item-list"></div>
+            </div>
+
+            <!-- Files Section -->
+            <div id="dash-files" class="dash-tab-content">
+              <div class="section-header">
+                <h3>Important Files</h3>
+                <button id="upload-file-btn" class="btn-ghost btn-sm">+ Upload from PC</button>
+                <input type="file" id="file-input-hidden" class="hidden">
+              </div>
+              <div id="files-list" class="item-list"></div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="dash-settings" class="dash-tab-content">
+              <h3>General Settings</h3>
+              <form id="channel-settings-form">
+                <div class="form-group">
+                  <label>Channel Name</label>
+                  <input type="text" id="set-channel-name">
+                </div>
+                <div class="form-group">
+                  <label>Description</label>
+                  <input type="text" id="set-channel-desc">
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Update Details</button>
+                  <button type="button" id="delete-channel-btn" class="btn-danger">Delete Channel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="dashboard-footer">
+            <button id="dash-generate-btn" class="btn-primary full-width">Generate New Script for this Channel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Script Composer Tab -->
+      <div id="view-active-jobs" class="view-section hidden">
+        <div class="card composer-card">
+          <div class="composer-header">
+            <h2 id="composer-title">Generate Script</h2>
+          </div>
+          <form id="generate-form">
+            <input type="hidden" id="generate-channel-id">
+            <div class="form-group">
+              <label for="topic">Topic / Idea</label>
+              <input type="text" id="topic" name="topic" placeholder="What should Claude write about?" required>
+            </div>
+            <button type="submit" id="generate-btn" class="btn-primary full-width">
+              <span class="btn-text">Start Generation Pipeline</span>
+              <span class="spinner hidden"></span>
+            </button>
+          </form>
+          <div id="pipeline-container" class="pipeline-container hidden">
+            <div id="step-1" class="pipeline-step"><span class="pipeline-step-icon">○</span> Gather Research</div>
+            <div id="step-2" class="pipeline-step"><span class="pipeline-step-icon">○</span> Initialization & Sonnet</div>
+            <div id="step-3" class="pipeline-step"><span class="pipeline-step-icon">○</span> Analyze SOPs & Generate Outline</div>
+            <div id="step-4" class="pipeline-step"><span class="pipeline-step-icon">○</span> Switch to Haiku & Write Script</div>
+          </div>
+          
+          <div id="terminal-container" class="terminal-container hidden">
+            <div class="terminal-header">
+              <span>Engine Output</span>
+              <div class="terminal-actions">
+                <div class="terminal-status active"></div>
+                <button id="stop-btn" class="btn-danger btn-sm">Stop</button>
+              </div>
+            </div>
+            <pre id="terminal-output">Waiting for engine start...</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-container" class="result-container hidden">
+        <div class="tabs">
+          <button class="tab active" data-tab="script-tab">Final Script</button>
+          <button class="tab" data-tab="outline-tab">Outline</button>
+        </div>
+        
+        <div class="tab-content active" id="script-tab">
+          <div class="action-bar">
+            <button class="btn-ghost copy-btn" data-target="script-content">Copy to Clipboard</button>
+          </div>
+          <pre id="script-content" class="markdown-body"></pre>
+        </div>
+
+        <div class="tab-content" id="outline-tab">
+          <div class="action-bar">
+            <button class="btn-ghost copy-btn" data-target="outline-content">Copy to Clipboard</button>
+          </div>
+          <pre id="outline-content" class="markdown-body"></pre>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

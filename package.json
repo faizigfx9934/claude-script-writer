@@ -1,0 +1,39 @@
+{
+  "name": "claude-script-writer-automation",
+  "version": "1.0.0",
+  "description": "Automated script writing workflow using Claude, Google research, and Trello",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "schedule": "node scheduler.js",
+    "dev": "node index.js --dev",
+    "dashboard": "node server.js",
+    "validate": "node validate-setup.js",
+    "youtube": "node index.js youtube",
+    "tiktok": "node index.js tiktok",
+    "instagram": "node index.js instagram",
+    "podcast": "node index.js podcast",
+    "linkedin": "node index.js linkedin"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "cheerio": "^1.0.0-rc.12",
+    "cors": "^2.8.6",
+    "dotenv": "^16.3.1",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "node-cron": "^3.0.2",
+    "puppeteer": "^21.6.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "keywords": [
+    "automation",
+    "claude",
+    "trello",
+    "script-writing"
+  ],
+  "author": "",
+  "license": "ISC"
+}
